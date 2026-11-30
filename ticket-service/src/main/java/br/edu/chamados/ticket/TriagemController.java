@@ -1,6 +1,7 @@
 package br.edu.chamados.ticket;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -34,7 +35,7 @@ class TriagemController {
         chamado.categoria = pedido.categoria();
         chamado.descricao = pedido.descricao();
         chamado.status = Chamado.Status.ABERTO;
-        chamado.dataAbertura = LocalDateTime.now();
+        chamado.dataAbertura = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
         return chamados.save(chamado);
     }
 
